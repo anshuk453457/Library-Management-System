@@ -129,13 +129,13 @@ elif menu == "Search Book":
 elif menu == "Issue Book":
     st.header("Issue Book")
 
-    book_id = st.number_input("Enter Book ID", min_value=1, step=1)
+    book_id = st.text_input("Enter Book ID")
 
     if st.button("Issue Book"):
         found = False
 
         for book in books:
-            if book["id"] == book_id:
+            if str(book["id"]).strip() == book_id.strip():
                 found = True
 
                 if book["issued"]:
@@ -144,6 +144,7 @@ elif menu == "Issue Book":
                     book["issued"] = True
                     save_books(books)
                     st.success("Book issued successfully!")
+                    st.rerun()
                 break
 
         if not found:
@@ -153,19 +154,20 @@ elif menu == "Issue Book":
 elif menu == "Return Book":
     st.header("Return Book")
 
-    book_id = st.number_input("Enter Book ID", min_value=1, step=1)
+    book_id = st.text_input("Enter Book ID")
 
     if st.button("Return Book"):
         found = False
 
         for book in books:
-            if book["id"] == book_id:
+            if str(book["id"]).strip() == book_id.strip():
                 found = True
 
                 if book["issued"]:
                     book["issued"] = False
                     save_books(books)
                     st.success("Book returned successfully!")
+                    st.rerun()
                 else:
                     st.warning("This book is not issued!")
                 break
