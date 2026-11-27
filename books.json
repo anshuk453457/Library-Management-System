@@ -1,0 +1,20 @@
+[
+    {
+        "id": "IUD345",
+        "name": "cryptography",
+        "author": "william stallings",
+        "issued": true
+    },
+    {
+        "id": "IUD655",
+        "name": "computer network",
+        "author": "davidj.wethrall",
+        "issued": false
+    },
+    {
+        "id": "stu635454",
+        "name": "mathematics",
+        "author": "h.k das",
+        "issued": false
+    }
+]
