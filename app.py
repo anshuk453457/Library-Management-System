@@ -40,30 +40,54 @@ if menu == "Home":
     st.write("This project helps manage library books.")
     st.info(f"Total Books: {len(books)}")
 
-# Add Book
+
+# Add Multiple Books
 elif menu == "Add Book":
-    st.subheader("Add New Book")
+    st.subheader("Add Multiple Books")
 
-    with st.form("add_form"):
-        book_id = st.text_input("Book ID")
-        name = st.text_input("Book Name")
-        author = st.text_input("Author Name")
-        submit = st.form_submit_button("Add Book")
+    st.write("Enter one book per line:")
+    st.caption("Format: Book ID, Book Name, Author Name")
 
-    if submit:
-        if not book_id or not name or not author:
-            st.warning("Please fill all fields.")
-        elif any(b["id"] == book_id for b in books):
-            st.error("Book ID already exists!")
-        else:
+    book_data = st.text_area(
+        "Enter Book Details",
+        placeholder="101, Python Programming, John\n102, Data Science, Mark\n103, DBMS, Korth"
+    )
+
+    if st.button("Add All Books"):
+        added = 0
+        errors = []
+
+        for line in book_data.strip().split("\n"):
+            if not line.strip():
+                continue
+
+            parts = [x.strip() for x in line.split(",", 2)]
+
+            if len(parts) != 3 or not all(parts):
+                errors.append(f"Invalid entry: {line}")
+                continue
+
+            book_id, name, author = parts
+
+            if any(b["id"] == book_id for b in books):
+                errors.append(f"Book ID {book_id} already exists")
+                continue
+
             books.append({
                 "id": book_id,
                 "name": name,
                 "author": author,
                 "issued": False
             })
-            save_books(books)
-            st.success("Book added successfully!")
+
+            added += 1
+
+        save_books(books)
+
+        st.success(f"{added} books added successfully!")
+
+        for error in errors:
+            st.warning(error)
 
 # View Books
 elif menu == "View Books":

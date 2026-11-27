@@ -1,20 +1,51 @@
+
 [
     {
-        "id": "IUD345",
-        "name": "cryptography",
-        "author": "william stallings",
-        "issued": true
-    },
-    {
-        "id": "IUD655",
-        "name": "computer network",
-        "author": "davidj.wethrall",
+        "id": "101",
+        "name": "Python Programming",
+        "author": "John Smith",
         "issued": false
     },
     {
-        "id": "stu635454",
-        "name": "mathematics",
-        "author": "h.k das",
+        "id": "102",
+        "name": "Data Science",
+        "author": "Mark Lee",
+        "issued": false
+    },
+    {
+        "id": "103",
+        "name": "Database Management System",
+        "author": "Abraham Silberschatz",
+        "issued": false
+    },
+    {
+        "id": "104",
+        "name": "Operating System",
+        "author": "Galvin",
+        "issued": false
+    },
+    {
+        "id": "105",
+        "name": "Computer Networks",
+        "author": "Andrew Tanenbaum",
+        "issued": false
+    },
+    {
+        "id": "106",
+        "name": "Machine Learning",
+        "author": "Tom Mitchell",
+        "issued": false
+    },
+    {
+        "id": "107",
+        "name": "Java Programming",
+        "author": "Herbert Schildt",
+        "issued": false
+    },
+    {
+        "id": "108",
+        "name": "C Programming",
+        "author": "Dennis Ritchie",
         "issued": false
     }
 ]
