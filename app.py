@@ -127,42 +127,48 @@ elif menu == "Search Book":
 
 # Issue Book
 elif menu == "Issue Book":
-    st.subheader("Issue a Book")
+    st.header("Issue Book")
 
-    available = [b for b in books if not b["issued"]]
+    book_id = st.number_input("Enter Book ID", min_value=1, step=1)
 
-    if available:
-        selected = st.selectbox(
-            "Select Book",
-            available,
-            format_func=lambda b: b["id"] + " - " + b["name"]
-        )
+    if st.button("Issue Book"):
+        found = False
 
-        if st.button("Issue Book"):
-            selected["issued"] = True
-            save_books(books)
-            st.success("Book issued successfully!")
-            st.rerun()
-    else:
-        st.info("No available books.")
+        for book in books:
+            if book["id"] == book_id:
+                found = True
+
+                if book["issued"]:
+                    st.warning("Book is already issued!")
+                else:
+                    book["issued"] = True
+                    save_books(books)
+                    st.success("Book issued successfully!")
+                break
+
+        if not found:
+            st.error("Book not found!")
 
 # Return Book
 elif menu == "Return Book":
-    st.subheader("Return a Book")
+    st.header("Return Book")
 
-    issued = [b for b in books if b["issued"]]
+    book_id = st.number_input("Enter Book ID", min_value=1, step=1)
 
-    if issued:
-        selected = st.selectbox(
-            "Select Book",
-            issued,
-            format_func=lambda b: b["id"] + " - " + b["name"]
-        )
+    if st.button("Return Book"):
+        found = False
 
-        if st.button("Return Book"):
-            selected["issued"] = False
-            save_books(books)
-            st.success("Book returned successfully!")
-            st.rerun()
-    else:
-        st.info("No issued books.")
+        for book in books:
+            if book["id"] == book_id:
+                found = True
+
+                if book["issued"]:
+                    book["issued"] = False
+                    save_books(books)
+                    st.success("Book returned successfully!")
+                else:
+                    st.warning("This book is not issued!")
+                break
+
+        if not found:
+            st.error("Book not found!")
